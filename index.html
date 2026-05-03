@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quick Question! 🍿</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            min-height: 100vh;
+            background-color: #fff0f3;
+            font-family: sans-serif;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        .top-section {
+            padding-top: 50px;
+            width: 100%;
+            background-color: #fff0f3;
+            z-index: 100;
+        }
+
+        #messageText {
+            color: #d63384;
+            font-size: 2rem;
+            margin: 20px;
+            min-height: 60px;
+        }
+
+        #bearImg {
+            width: 150px;
+            display: none;
+            margin-bottom: 10px;
+        }
+
+        .btn-container {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 30px;
+            width: 100%;
+            margin-top: 20px;
+            min-height: 400px;
+        }
+
+        button {
+            padding: 15px 50px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            /* Important to keep buttons on top */
+            position: relative;
+            z-index: 1000;
+        }
+
+        #yesBtn {
+            background-color: #28a745; /* Green */
+            color: white;
+            transform-origin: top center;
+            transition: transform 0.2s;
+        }
+
+        #noBtn {
+            background-color: #dc3545; /* Red */
+            color: white;
+        }
+
+        #celebration {
+            display: none;
+            padding-top: 100px;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="mainContent">
+        <div class="top-section">
+            <img id="bearImg" src="https://media.tenor.com/T_S8_p_kXmUAAAAi/peach-goma.gif">
+            <h1 id="messageText">Want to go watch a movie? 🍿🎬</h1>
+        </div>
+        
+        <div class="btn-container">
+            <button id="yesBtn" onclick="handleYes()">YES!</button>
+            <button id="noBtn" onclick="handleNo()" onmouseover="moveButton()">NO</button>
+        </div>
+    </div>
+
+    <div id="celebration">
+        <img src="https://media.tenor.com/gU_Pb_768fUAAAAi/bear-kiss-bear-love.gif">
+        <h1 style="color: #d63384;">Awesome! 🥳🍿</h1>
+        <p>Pick the movie and I'll get the popcorn!</p>
+    </div>
+
+    <script>
+        var clickCount = 0;
+        var scale = 1;
+        var messages = [
+            "Are you sure? 🥺",
+            "But there's popcorn! 🍿",
+            "Don't do this... 💔",
+            "You're breaking my heart! 😿",
+            "Nice try! 😉"
+        ];
+
+        function handleNo() {
+            clickCount++;
+            
+            // Show the bear
+            document.getElementById('bearImg').style.display = "inline-block";
+
+            // Change text
+            if (clickCount <= messages.length) {
+                document.getElementById('messageText').innerText = messages[clickCount - 1];
+            }
+
+            // Grow YES button
+            if (clickCount <= 6) {
+                scale += 0.8;
+                document.getElementById('yesBtn').style.transform = "scale(" + scale + ")";
+            }
+
+            // Start teleporting after 4th click
+            if (clickCount >= 4) {
+                teleport();
+            }
+        }
+
+        function moveButton() {
+            if (clickCount >= 4) {
+                teleport();
+            }
+        }
+
+        function teleport() {
+            var btn = document.getElementById('noBtn');
+            btn.style.position = 'fixed';
+            
+            var x = Math.random() * (window.innerWidth - btn.offsetWidth - 50);
+            var y = Math.random() * (window.innerHeight - btn.offsetHeight - 50);
+            
+            btn.style.left = Math.max(20, x) + 'px';
+            btn.style.top = Math.max(20, y) + 'px';
+        }
+
+        function handleYes() {
+            document.getElementById('mainContent').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            document.body.style.backgroundColor = "#ffccd5";
+        }
+    </script>
+</body>
+</html>
